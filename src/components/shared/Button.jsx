@@ -1,12 +1,14 @@
-import React from 'react'
+import React from "react";
 
-const Button = ({ text = 'Button', bgcolor = 'bg-gray-800', textcolor = 'text-white', className = '', ...props }) => {
-  const base = `px-4 py-2 rounded ${bgcolor} ${textcolor} ${className}`
+const Button = ({ text, bgColor, textColor, handler = () => {} }) => {
   return (
-    <button className={base} {...props}>
+    <button
+      onClick={handler}
+      className={`${bgColor} ${textColor} cursor-pointer hover:scale-105 duration-300 py-2 px-8 rounded-full relative z-10`}
+    >
       {text}
     </button>
-  )
-}
+  );
+};
 
-export default Button
+export default Button;

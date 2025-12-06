@@ -11,6 +11,7 @@ const BlogData = [
       "minima facere deserunt vero illo beatae deleniti eius dolore consequuntur, eligendi corporis maiores molestiae laudantium. Porro?",
     published: "Dec 20, 2024 by Dilshad",
     image: Img1,
+    aosdelay:"0",
   },
   {
     title: "How to choose perfect gadget",
@@ -18,6 +19,7 @@ const BlogData = [
       "minima facere deserunt vero illo beatae deleniti eius dolore consequuntur, eligendi corporis maiores molestiae laudantium. Porro?",
     published: "Dec 20, 2024 by Satya",
     image: Img2,
+    aosdelay:"200",
   },
   {
     title: "How to choose perfect VR headset",
@@ -25,6 +27,7 @@ const BlogData = [
       "minima facere deserunt vero illo beatae deleniti eius dolore consequuntur, eligendi corporis maiores molestiae laudantium. Porro?",
     published: "Dec 20, 2024 by Sabir",
     image: Img3,
+    aosdelay:"400",
   },
 ];
 
@@ -38,7 +41,8 @@ const Blogs = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
 
           {BlogData.map((data, index) => (
-            <div key={index} className="bg-white dark:bg-gray-900">
+            <div   data-aos="fade-up"
+            data-aos-delay={data.aosdelay} key={index} className="bg-white dark:bg-gray-900">
               
               <div className="overflow-hidden rounded-2xl mb-2">
                 <img

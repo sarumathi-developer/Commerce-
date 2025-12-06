@@ -30,7 +30,6 @@ const HeroData = [
 const Hero = ({ handleOrderPopup }) => {
   const [currentSlide, setCurrentSlide] = useState(0);
 
-
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % HeroData.length);
@@ -48,23 +47,37 @@ const Hero = ({ handleOrderPopup }) => {
   return (
     <section className="bg-white dark:bg-gray-900 text-gray-900 dark:text-white py-10">
       <div className="container mx-auto px-4">
+        
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
-          
+
           {/* Left Side Text */}
           <div className="text-center sm:text-left">
-            <p className="text-sm text-black-500 dark:text-gray-400">
+            <p
+              data-aos="zoom-out"
+              data-aos-duration="500"
+              data-aos-once="true"
+              className="text-sm text-black-500 dark:text-gray-400"
+            >
               {currentData.subtitle}
             </p>
 
-            <h2 className="text-4xl md:text-5xl font-bold mb-4">
+            <h2
+              data-aos="zoom-out"
+              data-aos-duration="500"
+              data-aos-once="true"
+              className="text-4xl md:text-5xl font-bold mb-4"
+            >
               {currentData.title}
               <span className="block text-gray-600 dark:text-gray-400">
                 {currentData.title2}
               </span>
             </h2>
 
-            {/* ⬇️ This is where handleOrderPopup goes */}
             <button
+              data-aos="fade-up"
+              data-aos-offset="0"
+              data-aos-duration="500"
+              data-aos-delay="300"
               onClick={handleOrderPopup}
               className="mt-4 px-6 py-3 bg-red-600 text-white rounded-lg hover:bg-gray-700"
             >
@@ -73,7 +86,11 @@ const Hero = ({ handleOrderPopup }) => {
           </div>
 
           {/* Right Side Image */}
-          <div className="relative flex justify-center items-center">
+          <div
+            data-aos="zoom-in"
+            data-aos-once="true"
+            className="relative flex justify-center items-center z-10"
+          >
             <div className="w-full h-64 sm:h-80 flex items-center justify-center bg-gray-100 dark:bg-gray-800 rounded-lg">
               <img
                 src={currentData.img}
@@ -119,4 +136,3 @@ const Hero = ({ handleOrderPopup }) => {
 };
 
 export default Hero;
-

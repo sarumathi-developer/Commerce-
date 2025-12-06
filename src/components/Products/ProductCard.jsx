@@ -8,6 +8,8 @@ const ProductCard = ({ data }) => {
         {data.map((item) => (
           <div
             key={item.id}
+            data-aos="fade-up"
+            data-aos-delay={data.aosdelay}
             className="shadow-md p-3 rounded-md group relative"
           >
             <img
